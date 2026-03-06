@@ -1,10 +1,97 @@
 import Image from "next/image";
+import type { Metadata } from "next";
+import Script from "next/script";
+import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
 import LogoSlider from "@/components/LogoSlider";
 
+export const metadata: Metadata = {
+  title: `${APP_NAME} | About Us`,
+  description: "Kandor AI is a finance partner built for the businesses in the middle—growing startups and scale-ups that need clean books, real-time reporting, and expert support without enterprise complexity.",
+  keywords: ["about Kandor AI", "finance partner", "scaling companies", "AI bookkeeping", "Kandor AI"],
+  alternates: {
+    canonical: `${BASE_URL}/about-us`,
+  },
+  openGraph: {
+    title: `${APP_NAME} | About Us`,
+    description: "Learn how Kandor AI combines intelligent automation with experienced financial experts to give scaling companies clean books and financial clarity.",
+    url: `${BASE_URL}/about-us`,
+    type: "website",
+    siteName: APP_NAME,
+    locale: "en_CA",
+    images: [
+      {
+        url: `${BASE_URL}/about-company-grow.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Built for the businesses in the middle",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: APP_NAME,
+    creator: APP_NAME,
+    title: `${APP_NAME} | About Us`,
+    description: "Kandor AI is designed for growing companies that need a better way to manage finance—intelligent automation plus expert support.",
+    images: `${BASE_URL}/about-company-grow.jpg`,
+  },
+};
+
 export default function AboutUsPage() {
+  const phone = contactInfo.phone;
+  const logoUrl = `${BASE_URL}${contactInfo.logo}`;
+
+    const aboutusschemaData = {
+        "@context": "https://schema.org",
+        "@graph": [
+        {
+            "@type": "WebSite",
+            "url": BASE_URL,
+            "name": APP_NAME,
+            "description": "AI-first bookkeeping, fractional CFO, payroll, and tax services for growing businesses.",
+            "inLanguage": "en_CA"
+        },
+        {
+            "@type": "WebPage",
+            "url": `${BASE_URL}/about-us`,
+            "name": "About Us - Built for the businesses in the middle",
+            "inLanguage": "en_CA",
+            "description": "Kandor AI is a finance partner designed for scaling companies. We combine intelligent automation with experienced financial experts to deliver clean books, real-time reporting, and financial clarity."
+        },
+        {
+            "@type": "Organization",
+            "name": APP_NAME,
+            "url": BASE_URL,
+            "logo": logoUrl,
+            "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": phone,
+            "contactType": "customer service",
+            "areaServed": "Canada",
+            "availableLanguage": ["en_CA"]
+            }
+        },
+        {
+            "@type": "LocalBusiness",
+            "name": APP_NAME,
+            "url": `${BASE_URL}/about-us`,
+            "telephone": phone,
+            "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "Canada"
+            },
+            "serviceType": "Finance partner for scaling companies: bookkeeping, fractional CFO, payroll, and tax services",
+            "areaServed": "Canada"
+        }
+        ]
+    };
+
     return (
         <div>
-            {/* Hero: Built for the Missing Middle */}
+            {/* Add Structured Data for About Us Page */}
+            <Script id="about-us-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutusschemaData, null, 2),}}/>
+
+            {/* Hero: Built for the businesses in the middle */}
             <section className="relative overflow-hidden flex items-center bg-red-50/80 py-16 md:py-20 lg:py-24">
                 {/* Abstract blob shapes */}
                 <div className="absolute -top-20 -right-20 h-140 w-140 bg-gradient-to-br from-red-400 to-orange-300 opacity-30 rounded-full"></div>

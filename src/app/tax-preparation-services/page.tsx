@@ -1,6 +1,41 @@
-'use client';
 import Image from "next/image";
+import type { Metadata } from "next";
+import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
 import CallToAction from "@/components/CallToAction";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+    title: `${APP_NAME} | Tax Preparation Services`,
+    description: "Tax preparation and filing services your business can trust. From accurate bookkeeping to expert tax filing, Kandor helps you save more and stress less at tax time.",
+    keywords: [ "tax preparation services", "business tax filing", "small business taxes", "corporate tax services", "tax compliance", "Kandor AI"],
+    alternates: {
+        canonical: `${BASE_URL}/tax-preparation-services`,
+    },
+    openGraph: {
+        title: `${APP_NAME} | Tax Preparation Services`,
+        description: "Get end-to-end tax preparation services—from clean books to accurate business tax filings—so you can focus on running your company.",
+        url: `${BASE_URL}/tax-preparation-services`,
+        type: "website",
+        siteName: APP_NAME,
+        locale: "en_CA",
+        images: [
+        {
+            url: `${BASE_URL}/tax-preparation-services-your-business.jpg`,
+            width: 1200,
+            height: 630,
+            alt: "Tax preparation services your business can trust",
+        },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        site: APP_NAME,
+        creator: APP_NAME,
+        title: `${APP_NAME} | Tax Preparation Services`,
+        description: "Let Kandor handle your business taxes—from preparation to filing—so you can save time, reduce risk, and stay compliant.",
+        images: `${BASE_URL}/tax-preparation-services-your-business.jpg`,
+    },
+};
 
 const TAX_BOOKKEEPING_FEATURES = [
     { title: "Complete tax preparation, backed by clean books", description: "Get your income taxes handled on top of accurate bookkeeping. We take care of federal and state tax filings, 1099 preparation, and required business tax submissions—so nothing falls through the cracks." },
@@ -40,9 +75,61 @@ const TAX_PREPARATION_SERVICES = [
   ];
 
 export default function TaxPreparationServices() {
+  const phone = contactInfo.phone;
+  const logoUrl = `${BASE_URL}${contactInfo.logo}`;
+
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "url": BASE_URL,
+        "name": APP_NAME,
+        "description": "AI-first bookkeeping, fractional CFO, payroll, and tax services for growing businesses.",
+        "inLanguage": "en_CA"
+      },
+      {
+        "@type": "WebPage",
+        "url": `${BASE_URL}/tax-preparation-services`,
+        "name": "Tax Preparation Services Your Business Can Trust",
+        "inLanguage": "en_CA",
+        "description": "From accurate bookkeeping to expert tax filing, Kandor handles it all so you can save more and stress less at tax time."
+      },
+      {
+        "@type": "Organization",
+        "name": APP_NAME,
+        "url": BASE_URL,
+        "logo": logoUrl,
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": phone,
+          "contactType": "customer service",
+          "areaServed": "Canada",
+          "availableLanguage": ["en_CA"]
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": APP_NAME,
+        "url": `${BASE_URL}/tax-preparation-services`,
+        "telephone": phone,
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "Canada"
+        },
+        "serviceType": "Tax preparation services, business tax filing, and tax compliance",
+        "areaServed": "Canada"
+      }
+    ]
+  };
+    
     return (
         <div>
-            {/* Hero: Built for the Missing Middle */}
+
+            {/* Add Structured Data for Tax Preparation Services Page */}
+            <Script id="tax-preparation-services-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
+
+            {/* Hero: Tax Preparation Services Your Business Can Trust */}
             <section className="relative overflow-hidden flex items-center bg-red-50/80 py-16 md:py-20 lg:py-24">
                 {/* Abstract blob shapes */}
                 <div className="absolute -top-20 -right-20 h-140 w-140 bg-gradient-to-br from-red-400 to-orange-300 opacity-30 rounded-full"></div>

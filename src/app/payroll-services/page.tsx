@@ -1,5 +1,41 @@
-'use client';
 import Image from "next/image";
+import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
+import type { Metadata } from "next";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+  title: `${APP_NAME} | Payroll Services`,
+  description: "Expert payroll outsourcing services for growing businesses. Kandor handles payroll processing, deductions, taxes, and compliance so your team can focus on scaling with confidence.",
+  keywords: [ "payroll services", "payroll outsourcing", "payroll processing", "payroll compliance", "HR outsourcing", "Kandor AI"],
+  alternates: {
+    canonical: `${BASE_URL}/payroll-services`,
+  },
+  openGraph: {
+    title: `${APP_NAME} | Payroll Services`,
+    description: "Outsource payroll to Kandor and reduce risk, save time, and improve accuracy with end-to-end payroll solutions and dedicated support.",
+    url: `${BASE_URL}/payroll-services`,
+    type: "website",
+    siteName: APP_NAME, 
+    locale: "en_CA",
+    images: [
+      {
+        url: `${BASE_URL}/accounting-services-hero-1.webp`,
+        width: 1200,
+        height: 630,
+        alt: "Payroll services for growing businesses",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: APP_NAME,
+    creator: APP_NAME,
+    title: `${APP_NAME} | Payroll Services`,
+    description:
+      "See how Kandor’s payroll outsourcing services simplify payroll, ensure compliance, and free your team to focus on growth.",
+    images: `${BASE_URL}/accounting-services-hero-1.webp`,
+  },
+};
 
 const PAYROLL_STAT_CARDS = [
     { title: "Process payroll for you", description: "Allowing your HR team to focus energy elsewhere" },
@@ -8,9 +44,63 @@ const PAYROLL_STAT_CARDS = [
 ] as const;
 
 export default function PayrollServices() {
+    const phone = contactInfo.phone;
+    const logoUrl = `${BASE_URL}${contactInfo.logo}`;
+
+    const schemaData = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "url": BASE_URL,
+            "name": APP_NAME,
+            "description": "AI-first bookkeeping, fractional CFO, payroll, and tax services for growing businesses.",
+            "inLanguage": "en_CA"
+          },
+          {
+            "@type": "WebPage",
+            "url": `${BASE_URL}/payroll-services`,
+            "name": "Expert Payroll Outsourcing Services for Growing Businesses",
+            "inLanguage": "en_CA",
+            "description": "From processing salaries and deductions to managing taxes and compliance, Kandor’s payroll services reduce risk, save time, and improve accuracy so you can focus on scaling your business."
+          },
+          {
+            "@type": "Organization",
+            "name": APP_NAME,
+            "url": BASE_URL,
+            "logo": logoUrl,
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": phone,
+              "contactType": "customer service",
+              "areaServed": "Canada",
+              "availableLanguage": ["en_CA"]
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": APP_NAME,
+            "url": `${BASE_URL}/payroll-services`,
+            "telephone": phone,
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "Canada"
+            },
+            "serviceType": "Payroll outsourcing, payroll processing, and payroll compliance services",
+            "areaServed": "Canada"
+          }
+        ]
+      };
+
+
     return (
         <div>
-            {/* Hero: Built for the Missing Middle */}
+
+            {/* Add Structured Data for Payroll Services Page */}
+            <Script id="payroll-services-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
+
+
+            {/* Hero: Expert Payroll Outsourcing Services for Growing Businesses */}
             <section className="relative overflow-hidden flex items-center bg-red-50/80 py-16 md:py-20 lg:py-24">
                 {/* Abstract blob shapes */}
                 <div className="absolute -top-20 -right-20 h-140 w-140 bg-gradient-to-br from-red-400 to-orange-300 opacity-30 rounded-full"></div>

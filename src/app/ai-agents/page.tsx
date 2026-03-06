@@ -1,9 +1,102 @@
+import type { Metadata } from "next";
+import Script from "next/script";
+import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
 import Image from "next/image";
 import CallToAction from "@/components/CallToAction";
 
+export const metadata: Metadata = {
+  title: `${APP_NAME} | AI Agents`,
+  description:
+    "Kandor AI Agents are built to solve the Missing Middle — where automation breaks, talent is scarce, and risk quietly compounds.",
+  keywords: ["AI Agents", "Missing Middle", "Automation", "Kandor AI"],
+  alternates: {
+    canonical: `${BASE_URL}/ai-agents`,
+  },
+  openGraph: {
+    title: `${APP_NAME} | AI Agents`,
+    description:
+      "Kandor AI Agents are built to solve the Missing Middle — where automation breaks, talent is scarce, and risk quietly compounds.",
+    url: `${BASE_URL}/ai-agents`,
+    type: "website",
+    siteName: `${APP_NAME}`,
+    locale: "en_CA",
+    images: [
+      {
+        url: `${BASE_URL}/ai-agents.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Professional with humanoid robot in an office, collaborating",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: `${APP_NAME}`,
+    creator: `${APP_NAME}`,
+    title: `${APP_NAME} | AI Agents`,
+    description:
+      "Kandor AI Agents are built to solve the Missing Middle — where automation breaks, talent is scarce, and risk quietly compounds.",
+    images: `${BASE_URL}/ai-agents.jpg`,
+  },
+};
+
 export default function AIAgentPage() {
+  const phone = contactInfo.phone;
+  const logoUrl = `${BASE_URL}${contactInfo.logo}`;
+
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "url": `${BASE_URL}`,
+        "name": `${APP_NAME}`,
+        "description":
+          "AI-first bookkeeping, fractional CFO, payroll, and tax services for growing businesses.",
+        "inLanguage": "en-CA"
+      },
+      {
+        "@type": "WebPage",
+        "url": `${BASE_URL}/ai-agents`,
+        "name": "AI Agents for the Missing Middle",
+        "inLanguage": "en-CA",
+        "description":
+          "Kandor AI Agents are built to solve the Missing Middle — where automation breaks, talent is scarce, and risk quietly compounds."
+      },
+      {
+        "@type": "Organization",
+        "name": `${APP_NAME}`,
+        "url": `${BASE_URL}`,
+        "logo": logoUrl,
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": phone,
+          "contactType": "customer service",
+          "areaServed": "Canada",
+          "availableLanguage": ["en-CA"]
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": `${APP_NAME}`,
+        "url": `${BASE_URL}/ai-agents`,
+        "telephone": phone,
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "Canada"
+        },
+        "serviceType": "AI agents for bookkeeping, financial operations, and risk mitigation",
+        "areaServed": "Canada"
+      }
+    ]
+  };
+
   return (
     <div>
+
+      {/* Add Structured Data for AI Agents Page */}
+      <Script id="ai-agents-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
+      
       {/* Hero: Built for the Missing Middle */}
       <section className="relative overflow-hidden flex items-center bg-red-50/80 py-16 md:py-20 lg:py-24">
         {/* Abstract blob shapes */}

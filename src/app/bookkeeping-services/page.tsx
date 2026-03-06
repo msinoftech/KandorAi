@@ -1,7 +1,42 @@
-'use client';
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
 import CallToAction from "@/components/CallToAction";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+  title: `${APP_NAME} | Bookkeeping Services`,
+  description: "AI-powered accounting and bookkeeping services that deliver accurate books, real-time insights, and expert support so you can focus on growing your business.",
+  keywords: [ "bookkeeping services", "accounting services", "AI bookkeeping", "monthly close", "financial reporting", "Kandor AI"],
+  alternates: {
+    canonical: `${BASE_URL}/bookkeeping-services`,
+  },
+  openGraph: {
+    title: `${APP_NAME} | Bookkeeping Services`,
+    description: "Accurate books, real-time financial visibility, and compliance-ready records—powered by Kandor AI bookkeeping and accounting services.",
+    url: `${BASE_URL}/bookkeeping-services`,
+    type: "website",
+    siteName: APP_NAME,
+    locale: "en_CA",
+    images: [
+      {
+        url: `${BASE_URL}/kandorai-dashboard.jpeg`,
+        width: 1200,
+        height: 630,
+        alt: "Bookkeeping services for growing businesses",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: APP_NAME,
+    creator: APP_NAME,
+    title: `${APP_NAME} | Bookkeeping Services`,
+    description: "See how Kandor AI’s bookkeeping services keep your finances clean, compliant, and up to date with AI automation and expert accountants.",
+    images: `${BASE_URL}/kandorai-dashboard.jpeg`,
+  },
+};
 
 const BOOKKEEPING_WHAT_WE_DO_ITEMS = [
     { number: 1, title: "Automated Bookkeeping", description: "AI-driven categorization, reconciliation, and transaction tracking—done accurately and continuously." },
@@ -12,9 +47,61 @@ const BOOKKEEPING_WHAT_WE_DO_ITEMS = [
 ] as const;
 
 export default function BookkeepingServices() {
+    const phone = contactInfo.phone;
+    const logoUrl = `${BASE_URL}${contactInfo.logo}`;
+
+    const schemaData = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "url": BASE_URL,
+            "name": APP_NAME,
+            "description": "AI-first bookkeeping, fractional CFO, payroll, and tax services for growing businesses.",
+            "inLanguage": "en_CA"
+          },
+          {
+            "@type": "WebPage",
+            "url": `${BASE_URL}/bookkeeping-services`,
+            "name": "AI-Powered Accounting & Bookkeeping Services",
+            "inLanguage": "en_CA",
+            "description": "Accurate books, real-time insights, and expert support—powered by Kandor AI bookkeeping and accounting services."
+          },
+          {
+            "@type": "Organization",
+            "name": APP_NAME,
+            "url": BASE_URL,
+            "logo": logoUrl,
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": phone,
+              "contactType": "customer service",
+              "areaServed": "Canada",
+              "availableLanguage": ["en_CA"]
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": APP_NAME,
+            "url": `${BASE_URL}/bookkeeping-services`,
+            "telephone": phone,
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "Canada"
+            },
+            "serviceType": "Bookkeeping services, accounting services, and financial reporting",
+            "areaServed": "Canada"
+          }
+        ]
+    };
+
     return (
         <div>
-            {/* Hero: Built for the Missing Middle */}
+
+            {/* Add Structured Data for Bookkeeping Services Page */}
+            <Script id="bookkeeping-services-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
+
+            {/* Hero: AI-Powered Accounting & Bookkeeping Services */}
             <section className="relative overflow-hidden flex items-center bg-red-50/80 py-16 md:py-20 lg:py-24">
                 {/* Abstract blob shapes */}
                 <div className="absolute -top-20 -right-20 h-140 w-140 bg-gradient-to-br from-red-400 to-orange-300 opacity-30 rounded-full"></div>

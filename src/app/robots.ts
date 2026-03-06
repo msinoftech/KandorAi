@@ -1,3 +1,4 @@
+import { BASE_URL } from '@/lib/config'
 import { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
@@ -5,8 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin', '/api'],
+      disallow: ['/api'],
     },
-    sitemap: 'https://kandor.ai/sitemap.xml',
+    sitemap: `${BASE_URL}/sitemap.xml`,
   }
 }

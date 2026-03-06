@@ -1,7 +1,42 @@
-'use client';
+import type { Metadata } from "next";
 import Image from "next/image";
+import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
 import CallToAction from "@/components/CallToAction";
 import FaqSection, { FAQ } from "@/components/FAQ";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+  title: `${APP_NAME} | Fractional CFO Services`,
+  description: "Strategic financial leadership without the full-time CFO cost. Kandor AI Fractional CFO services combine expert guidance with AI-powered analytics to help you plan, forecast, and scale with confidence.",
+  keywords: [ "fractional CFO", "virtual CFO", "financial forecasting", "cash flow management", "strategic finance", "Kandor AI"],
+  alternates: {
+    canonical: `${BASE_URL}/fractional-cfo-services`,
+  },
+  openGraph: {
+    title: `${APP_NAME} | Fractional CFO Services`,
+    description: "Get senior-level financial strategy, forecasting, and cash flow management without hiring a full-time CFO. Kandor AI pairs experienced CFOs with real-time AI insights for growing companies.",
+    url: `${BASE_URL}/fractional-cfo-services`,
+    type: "website",
+    siteName: APP_NAME,
+    locale: "en_CA",
+    images: [
+      {
+        url: `${BASE_URL}/fractional-CFO-services.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Fractional CFO services for growing companies",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: APP_NAME,
+    creator: APP_NAME,
+    title: `${APP_NAME} | Fractional CFO Services`,
+    description: "See how Kandor AI’s Fractional CFO services help you plan, scale, and grow with expert guidance and AI-powered financial insights.",
+    images: `${BASE_URL}/fractional-CFO-services.jpg`,
+  },
+};
 
 const CFO_FEATURE_CARDS = [
     {
@@ -42,9 +77,62 @@ const WHY_CHOOSE_ITEMS = [
 ] as const;
 
 export default function FractionalCfoServices() {
+    const phone = contactInfo.phone;
+    const logoUrl = `${BASE_URL}${contactInfo.logo}`;
+
+    const schemaData = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "url": BASE_URL,
+            "name": APP_NAME,
+            "description": "AI-first bookkeeping, fractional CFO, payroll, and tax services for growing businesses.",
+            "inLanguage": "en_CA"
+          },
+          {
+            "@type": "WebPage",
+            "url": `${BASE_URL}/fractional-cfo-services`,
+            "name": "Fractional CFO Services for Growing Companies",
+            "inLanguage": "en_CA",
+            "description": "Strategic financial leadership—without the expense of hiring a full-time CFO. Fractional CFO services that combine human expertise with AI-enhanced financial analytics."
+          },
+          {
+            "@type": "Organization",
+            "name": APP_NAME,
+            "url": BASE_URL,
+            "logo": logoUrl,
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": phone,
+              "contactType": "customer service",
+              "areaServed": "Canada",
+              "availableLanguage": ["en_CA"]
+            }
+          },
+          {
+            "@type": "LocalBusiness",
+            "name": APP_NAME,
+            "url": `${BASE_URL}/fractional-cfo-services`,
+            "telephone": phone,
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "Canada"
+            },
+            "serviceType": "Fractional CFO services, financial forecasting, and cash flow management",
+            "areaServed": "Canada"
+          }
+        ]
+    };
+
     return (
         <div>
-            {/* Hero: Built for the Missing Middle */}
+
+            {/* Add Structured Data for Fractional CFO Services Page */}
+            <Script id="fractional-cfo-services-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
+
+        
+            {/* Hero: Fractional CFO Services for Growing Companies */}
             <section className="relative overflow-hidden flex items-center bg-red-50/80 py-16 md:py-20 lg:py-24">
                 {/* Abstract blob shapes */}
                 <div className="absolute -top-20 -right-20 h-140 w-140 bg-gradient-to-br from-red-400 to-orange-300 opacity-30 rounded-full"></div>

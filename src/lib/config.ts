@@ -1,5 +1,6 @@
 export const APP_NAME = "Kandor AI";
-export const BASE_URL = "http://localhost:3001/";
+//export const BASE_URL = "https://kandor-ai.com";
+export const BASE_URL = "http://localhost:3001";
 
 export const contactInfo = {
   logo: "/kasai-logo.png",

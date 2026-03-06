@@ -1,3 +1,20 @@
-[00:00:01.281] Server  LOG     ✓ Ready in 928ms
-[00:00:05.165] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:00:05.339] Browser WARN    Image with src "/kasai-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:00:03.262] Server  LOG     ✓ Ready in 2.6s
+[00:17:56.424] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:17:56.616] Browser WARN    Image with src "/kasai-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:18:12.588] Server  LOG     ✓ Compiled in 569ms
+[00:18:14.025] Server  ERROR   ⨯ ReferenceError: Script is not defined
+[00:18:14.979] Browser ERROR   uncaughtError: ReferenceError: Script is not defined
+[00:18:16.305] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:18:17.363] Browser WARN    Image with src "/kasai-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:18:27.136] Server  ERROR   ⨯ ReferenceError: APP_NAME is not defined
+[00:18:27.385] Server  ERROR   ⨯ ReferenceError: APP_NAME is not defined
+[00:18:28.003] Server  ERROR   ⨯ ReferenceError: APP_NAME is not defined
+[00:18:28.227] Server  ERROR   ⨯ ReferenceError: APP_NAME is not defined
+[00:18:30.486] Browser ERROR   uncaughtError: ReferenceError: APP_NAME is not defined
+[00:20:16.972] Server  LOG     ✓ Compiled in 96ms
+[00:20:17.583] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:20:18.566] Browser WARN    Image with src "/kasai-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.
+[00:22:20.803] Browser WARN    Image with src "/pricing.jpg" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
+[00:22:24.821] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:22:24.994] Browser WARN    Image with src "/kasai-logo.png" has either width or height modified, but not the other. If you use CSS to change the size of your image, also include the styles 'width: "auto"' or 'height: "auto"' to maintain the aspect ratio.

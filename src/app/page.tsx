@@ -1,4 +1,7 @@
 import Image from "next/image";
+import Script from "next/script";
+import type { Metadata } from "next";
+import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
 import HeroSection from "@/components/HeroSection";
 import LogoSlider from "@/components/LogoSlider";
 import ProductSuite from "@/components/ProductSuite";
@@ -6,6 +9,39 @@ import GrowBusiness from "@/components/GrowBusiness";
 import SaveTimeMoney from "@/components/SaveTimeMoney";
 import Testimonials from "@/components/Testimonials";
 import CallToAction from "@/components/CallToAction";
+
+export const metadata: Metadata = {
+  title: `${APP_NAME} | Best AI Bookkeeping Company`,
+  description: "Kandor AI offers AI-first bookkeeping, fractional CFO, payroll, and tax services so growing businesses can stay audit-ready and focus on execution.",
+  keywords: ["AI-first bookkeeping", "fractional CFO", "payroll", "tax services", "Kandor AI"],
+  alternates: {
+    canonical: BASE_URL,
+  },
+  openGraph: {
+    title: `${APP_NAME} | Best AI Bookkeeping Company`,
+    description: "Kandor AI offers AI-first bookkeeping, fractional CFO, payroll, and tax services so growing businesses can stay audit-ready and focus on execution.",
+    url: BASE_URL,
+    type: "website",
+    siteName: `${APP_NAME}`,
+    locale: "en_CA",
+    images: [
+      {
+        url: `${BASE_URL}/social-hero.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Business professionals collaborating and reviewing financial data",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: `${APP_NAME}`,
+    creator: `${APP_NAME}`,
+    title: `${APP_NAME} | Best AI Bookkeeping Company`,
+    description: "Kandor AI offers AI-first bookkeeping, fractional CFO, payroll, and tax services so growing businesses can stay audit-ready and focus on execution.",
+    images: `${BASE_URL}/twitter-card.jpg`,
+  },
+};
 
 const services = [
   {
@@ -26,8 +62,60 @@ const services = [
 ];
 
 export default function Home() {
+  const phone = contactInfo.phone;
+  const logoUrl = `${BASE_URL}${contactInfo.logo}`;
+
+  const homeschemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "url": `${BASE_URL}`,
+        "name": `${APP_NAME}`,
+        "description": "AI-first bookkeeping, fractional CFO, payroll, and tax services for growing businesses.",
+        "inLanguage": "en-CA"
+      },
+      {
+        "@type": "WebPage",
+        "url": `${BASE_URL}`,
+        "name": "AI Bookkeeping & Financial Operations - Home",
+        "inLanguage": "en-CA",
+        "description": "Kandor AI provides AI-first bookkeeping, fractional CFO, payroll, and tax services so your business can stay audit-ready and focus on execution."
+      },
+      {
+        "@type": "Organization",
+        "name": `${APP_NAME}`,
+        "url": `${BASE_URL}`,
+        "logo": logoUrl,
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": phone,
+          "contactType": "customer service",
+          "areaServed": "Canada",
+          "availableLanguage": ["en-CA"]
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": `${APP_NAME}`,
+        "url": `${BASE_URL}`,
+        "telephone": phone,
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "Canada"
+        },
+        "serviceType": "AI bookkeeping, fractional CFO, payroll, and tax services",
+        "areaServed": "Canada"
+      }
+    ]
+  };
+
+
   return (
     <div>
+
+      {/* Add Structured Data for Home Page */}
+      <Script id="homepage-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeschemaData, null, 2),}}/>
 
       <HeroSection />
 
